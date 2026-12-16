@@ -23,7 +23,7 @@ Faculty must compare separate marks and attendance records to identify students 
 The pilot covers one term, two sections and three equally weighted exams per student. It excludes predictions, automatic penalties and live student records. The source workbook contains the assignment only. Reproducible synthetic CSVs support testing until approved data is available.
 
 ## Tools and deliverables
-Use Python and pandas to clean and merge records, Oracle SQL and PL/SQL to store and grade them, and Streamlit to explore results. Deliver the KPI definitions, schema diagram, Python code, Oracle scripts, interactive Streamlit app, data-quality report, insights, README, GitHub repository and demo video.
+Use Python and pandas to clean and merge records, Oracle SQL and PL/SQL to store and grade them, and Power BI and Streamlit to explore results. Deliver the KPI definitions, schema diagram, Python code, Oracle scripts, Power BI report and Streamlit app, data-quality report, insights, README, GitHub repository and demo video.
 
 ## Six-week plan
 

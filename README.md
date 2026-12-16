@@ -1,5 +1,7 @@
 # Student Performance and Attendance Dashboard
 
+[Live dashboard](https://2500321530201-sudhanshusharma-hclproject-ane9gczovonyje7sfrkmgr.streamlit.app/) | [GitHub repository](https://github.com/SudhanshuSharma-AIML/2500321530201_SudhanshuSharma_HCLProject) | [Captioned demo](demo/Student_Dashboard_Demo.mp4)
+
 Streamlit app for reviewing class results, attendance shortfalls and individual subject scores. Explore 60 synthetic students in two sections, adjust the attendance cutoff and download filtered records. No external database or credentials are needed.
 
 ## Run from VS Code
@@ -14,39 +16,29 @@ py -3.12 -m venv .venv
 
 Alternatively select the .venv interpreter using Python: Select Interpreter and press F5 after installing requirements. The included launch configuration starts Streamlit. Keep the entry point named streamlit_app.py because streamlit.py would conflict with the package import.
 
-## Publish from VS Code
+## Reproduce the results
 
-For a fresh ZIP, open Source Control, initialize a repository, review the files, stage them and commit. Use Publish to GitHub for a new repository and choose visibility. For an existing empty repository use Git: Add Remote, enter the repository URL and name it origin, then publish the main branch. For repositories with existing work, clone first and merge changes through a separate branch. Never publish private student data.
+Use Python 3.12 with the libraries in requirements.txt. Run these commands from the project folder in the activated virtual environment. The build script regenerates the sample files and blank CSV template. Save independent work separately.
 
-## Deploy
+```powershell
+python src/build.py
+python -m unittest discover -s tests -v
+```
 
-Sign in to [Streamlit Community Cloud](https://share.streamlit.io/), connect the GitHub account and create an app from the published repository. Choose the main branch, set the entry point to streamlit_app.py and select Python 3.12. Deploy and check that the initial count is 60. Section B should show an 80% pass rate.
+## Power BI
 
+Open [the saved PBIX](powerbi/Student_Performance_Dashboard.pbix). Select Section A to see 30 students and a 73.3% pass rate. Drill down on the average marks chart to inspect individual scores. On Student records, select Below 75% and F to see six students. The editable project is powerbi/Students.pbip. Keep its two sibling folders together and refresh the embedded data when opening the project.
 
-## Reproduce the pilot
-Use Python 3.11+ with pandas. From the extracted project folder run the following steps.
+## Oracle
 
-1. Install pandas with `python -m pip install pandas`.
-2. Run `python src/build.py`. This regenerates the synthetic CSVs, reports, blank check template and HTML. Save completed manual checks under another name and keep real data outside this demo folder.
-3. Run `python -m unittest discover -s tests -v`. Optionally run `node tests/filters.js` to test filter logic with a simulated page.
-4. Run `python src/load_sample.py` for the bundled sample only. Open sql/oracle.sql in Oracle SQL Developer and run as a script in a fresh test schema with load.sql alongside it.
-5. Independently grade S001–S020 using docs/02_SRS.md. Record the grades in a copy of reports/manual_template.csv before comparing with the final Oracle query. Investigate any mismatch.
+[SD12_Final.sql](sql/SD12_Final.sql) consolidates the table definitions, complete 60-student seed, inserts, PL/SQL grading procedure, views and checks. Use Run Script in a writable Oracle test schema. It creates missing SD12 tables, replaces project views and the procedure, inserts missing keys, recalculates grades and commits. Use a fresh schema for an independent run. The seed packs each record into four three-digit fields in order of attendance, Python, SQL and Statistics. S003 missed Python. The two input CSVs are under data/raw.
 
-## Findings from the synthetic run
+[Oracle output](reports/Oracle_Output.webp) shows the result after the complete seed was loaded. The result is 60 students, 180 exams, 46 passes, 22 below target, three section toppers and 20 matching grade and total pairs. The last check uses fixed reference values. The [manual review](docs/Manual_Grade_Check.pdf) compares the [original entries](reports/Manual_Original.webp) with the app and Oracle. All 20 totals and 16 original grades matched. Four grades changed to F after applying the subject minimum. The [comparison](reports/manual_review.csv) records each change.
+
+## Findings
+
 46 of 60 passed (76.7%). Section A had 22 passes out of 30 and B had 24. Six of the 22 students below 75% also failed. Review those six first. S001 and S002 shared first place in A with 285/300 even though S002 attended only 74%. The sample deliberately tests this distinction. These figures do not describe actual students.
 
-## Files and remaining work
-The docs folder contains the synopsis, requirements and dictionary. The src folder builds the data and preview. See data for inputs and cleaned tables, reports for quality and checks, sql for Oracle and tests for automated checks.
+## Rules and limitations
 
-Confirm provisional rules before real use. The read-only Oracle sample ran successfully. Full schema execution is pending. The app reads the bundled cleaned CSV. The original assignment lists Power BI as a deliverable. See powerbi for the separate Desktop project.
-
-AI assistance was used to draft documentation, generate synthetic records and develop code and tests. Sources are Project_12.xlsx and Prompt_Pack.pdf.
-
-## Project evidence
-
-- [Watch the captioned demo](demo/Student_Dashboard_Demo.mp4). Eight captured views from the running app cover both sections, the attendance filter, CSV export and student details.
-- [Worked sample](reports/grade_check.csv) contains 20 AI-assisted calculations. Run `python src/verify_sample.py` to compare with raw scores. Independent manual review remains open.
-- [Oracle query](sql/readonly_sample.sql) returned 20 grades in ID order on Oracle FreeSQL. [Oracle comparison](reports/oracle_sample.csv) records all 20 matches. This read-only test uses the fixed sample with AB scored zero.
-- For full database verification use **either** sql/run_once.sql **or** sql/oracle.sql with load.sql, once in a fresh writable test schema. Guest sessions cannot create the objects. The standalone script includes verify.sql. Expect 20 matches, 60 students, 46 passes, 22 attendance flags and three section toppers. These full database figures are test targets.
-- In Power BI Desktop open powerbi/Students.pbip, keeping its two sibling directories intact. Refresh the embedded sample. Verify four cards, the section slicer and the section-to-student drill-down on Average score. Check section A shows S001 and S002. On Student records select Below 75% and F for six rows. Save as Students.pbix after validation. The source has passed report JSON schema checks only. To rebuild from the pilot CSV run `python src/powerbi.py` in a fresh copy as this rewrites the report definitions.
-- Keep personal submission PDFs separate from the public repository. Only synthetic student rows are included here.
+The scope is one synthetic term. Each subject requires 40 marks. Attendance below 75% is flagged separately. See docs/02_SRS.md for the grade bands and ranking rules. AI assisted with documentation, implementation, synthetic data generation and testing. Project_12.xlsx and Prompt_Pack.pdf supplied the assignment and workflow.
