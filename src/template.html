@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Class review</title>
+<style>
+body{margin:0;background:#f2f5f7;color:#17324a;font:16px system-ui}main{max-width:1080px;margin:auto;padding:4vw}header{background:#12334b;color:white;padding:28px;border-radius:18px}small{letter-spacing:2px;color:#91e3d5}h1{font-size:clamp(24px,4vw,38px);margin:12px 0}select,button{padding:10px;border-radius:8px;border:1px solid #cad8df;background:white;color:#17324a;font:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}article,aside{background:white;border-radius:14px;padding:20px}b{display:block;font-size:30px;color:#08736e}aside{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:11px;border-bottom:1px solid #e3eaed}td:first-child,th:first-child{text-align:left}em{color:#aa4019;font-style:normal;font-weight:bold}progress{width:100%;accent-color:#107c76}p{line-height:1.6}button{cursor:pointer}h2{font-size:20px}
+</style><main><header><small>PROJECT 12 &nbsp; / &nbsp; SYNTHETIC DATA</small><h1>Student performance & attendance</h1>
+<label>Section <select id="group"><option value="">All</option><option>A</option><option>B</option></select></label></header>
+<section id="stats"></section><aside id="summary"></aside>
+<h2>Student records</h2><label>Show <select id="filterRows"><option value="">Everyone</option><option value="low">Below 75%</option><option value="both">Low attendance and failed</option><option value="first">Section toppers</option></select></label>
+<p id="count"></p><aside><table><thead><tr><th>Student</th><th>Section</th><th>Python</th><th>SQL</th><th>Statistics</th><th>Grade</th><th>Rank</th><th>Attendance</th></tr></thead><tbody id="rows"></tbody></table></aside>
+<p>Pilot rules · Pass each subject at 40/100. AB means absent and counts as zero. Only passing students receive a section rank. Attendance below 75% is flagged separately.</p></main>
+<script>
+const data=DATA_ROWS, el=id=>document.getElementById(id);
+function draw(){
+const a=data.filter(x=>!el('group').value||x.section===el('group').value),n=a.length,f=el('filterRows').value;
+el('stats').innerHTML=[['Students',n],['Pass rate',(100*a.filter(x=>x.passed).length/n).toFixed(1)+'%'],['Below 75%',a.filter(x=>x.low).length],['Low and failed',a.filter(x=>x.low&&!x.passed).length]].map(([k,v])=>`<article>${k}<b>${v}</b></article>`).join('');
+el('summary').innerHTML='<strong>Section toppers</strong> &nbsp; '+(a.filter(x=>x.rank===1).map(x=>x.section+' · '+x.student_id+' ('+x.total+'/300)').join(' &nbsp; / &nbsp; ')||'None')+'<h2>Failed or absent by subject</h2>'+['Python','SQL','Statistics'].map(s=>{let c=a.filter(x=>x[s]<40).length;return `${s} · ${c} of ${n}<progress max="${n}" value="${c}"></progress>`}).join('');
+const list=a.filter(x=>!f||(f==='first'?x.rank===1:f==='both'?x.low&&!x.passed:x.low));
+el('count').textContent=list.length+' records · This filter applies to the table only.';
+el('rows').innerHTML=list.map(x=>'<tr>'+[x.student_id,x.section,...['Python','SQL','Statistics'].map(s=>x.absent.split(', ').includes(s)?'AB':x[s]),x.grade,x.rank||'—',x.low?`<em>${x.attendance_pct.toFixed(1)}% (−${x.gap.toFixed(1)} pp)</em>`:x.attendance_pct.toFixed(1)+'%'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw()
+</script></html>

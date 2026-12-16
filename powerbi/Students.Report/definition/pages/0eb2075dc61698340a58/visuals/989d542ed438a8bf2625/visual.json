@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "989d542ed438a8bf2625",
+  "position": {
+    "x": 15,
+    "y": 525,
+    "width": 1250,
+    "height": 180,
+    "z": 800,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Section"
+                }
+              },
+              "queryRef": "Results.Section",
+              "nativeQueryRef": "Section"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Students"
+                }
+              },
+              "queryRef": "Results.Students",
+              "nativeQueryRef": "Students"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Pass rate"
+                }
+              },
+              "queryRef": "Results.Pass rate",
+              "nativeQueryRef": "Pass rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Mean attendance"
+                }
+              },
+              "queryRef": "Results.Mean attendance",
+              "nativeQueryRef": "Mean attendance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Below target"
+                }
+              },
+              "queryRef": "Results.Below target",
+              "nativeQueryRef": "Below target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Section toppers"
+                }
+              },
+              "queryRef": "Results.Section toppers",
+              "nativeQueryRef": "Section toppers"
+            }
+          ]
+        }
+      },
+      "isDrillDisabled": false
+    }
+  }
+}

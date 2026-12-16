@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "4fd68ce3459d42322c89",
+  "position": {
+    "x": 493,
+    "y": 15,
+    "width": 249,
+    "height": 140,
+    "z": 300,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Pass rate"
+                }
+              },
+              "queryRef": "Results.Pass rate",
+              "nativeQueryRef": "Pass rate"
+            }
+          ]
+        }
+      },
+      "isDrillDisabled": false
+    }
+  }
+}

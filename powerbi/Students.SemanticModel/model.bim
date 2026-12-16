@@ -1,0 +1,132 @@
+{
+  "name": "Students",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Results",
+        "columns": [
+          {
+            "name": "Student",
+            "dataType": "string",
+            "sourceColumn": "Student",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Section",
+            "dataType": "string",
+            "sourceColumn": "Section",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Python",
+            "dataType": "int64",
+            "sourceColumn": "Python",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SQL",
+            "dataType": "int64",
+            "sourceColumn": "SQL",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Statistics",
+            "dataType": "int64",
+            "sourceColumn": "Statistics",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total",
+            "dataType": "int64",
+            "sourceColumn": "Total",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Grade",
+            "dataType": "string",
+            "sourceColumn": "Grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Attendance",
+            "dataType": "double",
+            "sourceColumn": "Attendance",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Topper",
+            "dataType": "string",
+            "sourceColumn": "Topper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Absent subject",
+            "dataType": "string",
+            "sourceColumn": "Absent subject",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Students",
+            "expression": "COUNTROWS(Results)",
+            "formatString": "0"
+          },
+          {
+            "name": "Pass rate",
+            "expression": "DIVIDE(COUNTROWS(FILTER(Results, Results[Grade] <> \"F\")) + 0, [Students])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Mean attendance",
+            "expression": "AVERAGE(Results[Attendance])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Below target",
+            "expression": "COUNTROWS(FILTER(Results, Results[Attendance] < 0.75)) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Average score",
+            "expression": "DIVIDE(AVERAGE(Results[Total]), 3)",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Section toppers",
+            "expression": "CONCATENATEX(FILTER(Results, NOT ISBLANK(Results[Topper])), Results[Student], \", \", Results[Student], ASC)"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Results",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = #table({\"Student\", \"Section\", \"Python\", \"SQL\", \"Statistics\", \"Total\", \"Grade\", \"Attendance\", \"Status\", \"Topper\", \"Absent subject\"}, {",
+                "    {\"S001\", \"A\", 95, 95, 95, 285, \"A\", 0.75, \"Meets target\", \"S001\", \"None\"},\n    {\"S002\", \"A\", 95, 95, 95, 285, \"A\", 0.74, \"Below 75%\", \"S002\", \"None\"},\n    {\"S003\", \"A\", 0, 80, 70, 150, \"F\", 0.83, \"Meets target\", null, \"Python\"},\n    {\"S004\", \"A\", 39, 80, 90, 209, \"F\", 0.89, \"Meets target\", null, \"None\"},\n    {\"S005\", \"A\", 40, 40, 40, 120, \"C\", 0.74, \"Below 75%\", null, \"None\"},\n    {\"S006\", \"A\", 60, 60, 60, 180, \"B\", 0.99, \"Meets target\", null, \"None\"},\n    {\"S007\", \"A\", 80, 80, 80, 240, \"A\", 0.7, \"Below 75%\", null, \"None\"},\n    {\"S008\", \"A\", 71, 87, 47, 205, \"B\", 0.63, \"Below 75%\", null, \"None\"},\n    {\"S009\", \"A\", 67, 78, 87, 232, \"B\", 0.64, \"Below 75%\", null, \"None\"},\n    {\"S010\", \"A\", 78, 60, 86, 224, \"B\", 0.81, \"Meets target\", null, \"None\"},\n    {\"S011\", \"A\", 36, 93, 38, 167, \"F\", 0.65, \"Below 75%\", null, \"None\"},\n    {\"S012\", \"A\", 49, 40, 62, 151, \"C\", 0.92, \"Meets target\", null, \"None\"},\n    {\"S013\", \"A\", 42, 77, 62, 181, \"B\", 0.88, \"Meets target\", null, \"None\"},\n    {\"S014\", \"A\", 69, 55, 91, 215, \"B\", 0.68, \"Below 75%\", null, \"None\"},\n    {\"S015\", \"A\", 70, 45, 79, 194, \"B\", 0.99, \"Meets target\", null, \"None\"},\n    {\"S016\", \"A\", 70, 45, 67, 182, \"B\", 0.63, \"Below 75%\", null, \"None\"},\n    {\"S017\", \"A\", 60, 73, 61, 194, \"B\", 0.65, \"Below 75%\", null, \"None\"},\n    {\"S018\", \"A\", 65, 65, 73, 203, \"B\", 0.98, \"Meets target\", null, \"None\"},\n    {\"S019\", \"A\", 69, 36, 76, 181, \"F\", 0.84, \"Meets target\", null, \"None\"},\n    {\"S020\", \"A\", 47, 85, 77, 209, \"B\", 0.65, \"Below 75%\", null, \"None\"},\n    {\"S021\", \"A\", 57, 58, 90, 205, \"B\", 0.76, \"Meets target\", null, \"None\"},\n    {\"S022\", \"A\", 78, 54, 42, 174, \"C\", 0.84, \"Meets target\", null, \"None\"},\n    {\"S023\", \"A\", 50, 56, 58, 164, \"C\", 0.76, \"Meets target\", null, \"None\"},\n    {\"S024\", \"A\", 67, 71, 86, 224, \"B\", 0.83, \"Meets target\", null, \"None\"},\n    {\"S025\", \"A\", 46, 36, 59, 141, \"F\", 0.92, \"Meets target\", null, \"None\"},\n    {\"S026\", \"A\", 37, 68, 36, 141, \"F\", 0.87, \"Meets target\", null, \"None\"},\n    {\"S027\", \"A\", 78, 62, 37, 177, \"F\", 0.74, \"Below 75%\", null, \"None\"},\n    {\"S028\", \"A\", 48, 84, 73, 205, \"B\", 0.84, \"Meets target\", null, \"None\"},\n    {\"S029\", \"A\", 83, 70, 49, 202, \"B\", 0.66, \"Below 75%\", null, \"None\"},\n    {\"S030\", \"A\", 39, 79, 52, 170, \"F\", 0.71, \"Below 75%\", null, \"None\"},\n    {\"S031\", \"B\", 62, 52, 66, 180, \"B\", 0.62, \"Below 75%\", null, \"None\"},\n    {\"S032\", \"B\", 73, 75, 81, 229, \"B\", 0.82, \"Meets target\", null, \"None\"},\n    {\"S033\", \"B\", 67, 64, 58, 189, \"B\", 0.63, \"Below 75%\", null, \"None\"},\n    {\"S034\", \"B\", 56, 53, 64, 173, \"C\", 0.73, \"Below 75%\", null, \"None\"},\n    {\"S035\", \"B\", 79, 89, 65, 233, \"B\", 0.9, \"Meets target\", null, \"None\"},\n    {\"S036\", \"B\", 45, 64, 94, 203, \"B\", 0.75, \"Meets target\", null, \"None\"},\n    {\"S037\", \"B\", 58, 46, 47, 151, \"C\", 0.95, \"Meets target\", null, \"None\"},\n    {\"S038\", \"B\", 93, 73, 35, 201, \"F\", 0.74, \"Below 75%\", null, \"None\"},\n    {\"S039\", \"B\", 93, 84, 86, 263, \"A\", 0.77, \"Meets target\", \"S039\", \"None\"},\n    {\"S040\", \"B\", 46, 50, 85, 181, \"B\", 0.81, \"Meets target\", null, \"None\"},\n    {\"S041\", \"B\", 67, 37, 50, 154, \"F\", 0.6, \"Below 75%\", null, \"None\"},\n    {\"S042\", \"B\", 42, 58, 69, 169, \"C\", 0.99, \"Meets target\", null, \"None\"},\n    {\"S043\", \"B\", 44, 36, 94, 174, \"F\", 0.92, \"Meets target\", null, \"None\"},\n    {\"S044\", \"B\", 91, 85, 77, 253, \"A\", 0.8, \"Meets target\", null, \"None\"},\n    {\"S045\", \"B\", 75, 42, 49, 166, \"C\", 0.77, \"Meets target\", null, \"None\"},\n    {\"S046\", \"B\", 67, 65, 66, 198, \"B\", 0.93, \"Meets target\", null, \"None\"},\n    {\"S047\", \"B\", 57, 51, 78, 186, \"B\", 1.0, \"Meets target\", null, \"None\"},\n    {\"S048\", \"B\", 92, 82, 45, 219, \"B\", 0.88, \"Meets target\", null, \"None\"},\n    {\"S049\", \"B\", 53, 74, 90, 217, \"B\", 0.88, \"Meets target\", null, \"None\"},\n    {\"S050\", \"B\", 52, 56, 90, 198, \"B\", 0.62, \"Below 75%\", null, \"None\"},\n    {\"S051\", \"B\", 75, 79, 63, 217, \"B\", 0.92, \"Meets target\", null, \"None\"},\n    {\"S052\", \"B\", 81, 53, 68, 202, \"B\", 0.73, \"Below 75%\", null, \"None\"},\n    {\"S053\", \"B\", 36, 78, 35, 149, \"F\", 0.76, \"Meets target\", null, \"None\"},\n    {\"S054\", \"B\", 43, 70, 91, 204, \"B\", 0.61, \"Below 75%\", null, \"None\"},\n    {\"S055\", \"B\", 61, 43, 50, 154, \"C\", 0.77, \"Meets target\", null, \"None\"},\n    {\"S056\", \"B\", 62, 65, 38, 165, \"F\", 0.72, \"Below 75%\", null, \"None\"},\n    {\"S057\", \"B\", 71, 74, 81, 226, \"B\", 0.95, \"Meets target\", null, \"None\"},\n    {\"S058\", \"B\", 83, 37, 61, 181, \"F\", 0.76, \"Meets target\", null, \"None\"},\n    {\"S059\", \"B\", 72, 40, 92, 204, \"B\", 0.87, \"Meets target\", null, \"None\"},\n    {\"S060\", \"B\", 85, 47, 72, 204, \"B\", 0.85, \"Meets target\", null, \"None\"}",
+                "  }),",
+                "  Typed = Table.TransformColumnTypes(Source, {{\"Student\", type text}, {\"Section\", type text}, {\"Python\", Int64.Type}, {\"SQL\", Int64.Type}, {\"Statistics\", Int64.Type}, {\"Total\", Int64.Type}, {\"Grade\", type text}, {\"Attendance\", type number}, {\"Status\", type text}, {\"Topper\", type text}, {\"Absent subject\", type text}})",
+                "in",
+                "  Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

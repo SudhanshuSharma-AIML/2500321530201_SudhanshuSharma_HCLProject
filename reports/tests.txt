@@ -1,0 +1,13 @@
+test_filters (test_app.DashboardTests.test_filters) ... 2026-12-16 19:35:40.689 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_coverage (test_pipeline.TestResults.test_coverage) ... ok
+test_cutoff (test_pipeline.TestResults.test_cutoff) ... ok
+test_grades_and_absence (test_pipeline.TestResults.test_grades_and_absence) ... ok
+test_invalid (test_pipeline.TestResults.test_invalid) ... ok
+test_missing_exam (test_pipeline.TestResults.test_missing_exam) ... ok
+test_ties (test_pipeline.TestResults.test_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.595s
+
+OK

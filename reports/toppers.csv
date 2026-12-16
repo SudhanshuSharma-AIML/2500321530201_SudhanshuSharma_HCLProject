@@ -1,0 +1,4 @@
+student_id,section,held,attended,Python,SQL,Statistics,total,passed,grade,rank,attendance_pct,low,gap,absent
+S001,A,100,75,95,95,95,285,True,A,1,75.0,False,0.0,
+S002,A,100,74,95,95,95,285,True,A,1,74.0,True,1.0,
+S039,B,100,77,93,84,86,263,True,A,1,77.0,False,0.0,

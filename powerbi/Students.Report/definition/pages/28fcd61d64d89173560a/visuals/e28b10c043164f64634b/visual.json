@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "e28b10c043164f64634b",
+  "position": {
+    "x": 15,
+    "y": 185,
+    "width": 1250,
+    "height": 515,
+    "z": 500,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Section"
+                }
+              },
+              "queryRef": "Results.Section",
+              "nativeQueryRef": "Section"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Student"
+                }
+              },
+              "queryRef": "Results.Student",
+              "nativeQueryRef": "Student"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Attendance"
+                }
+              },
+              "queryRef": "Results.Attendance",
+              "nativeQueryRef": "Attendance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Results.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Python"
+                }
+              },
+              "queryRef": "Results.Python",
+              "nativeQueryRef": "Python"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "SQL"
+                }
+              },
+              "queryRef": "Results.SQL",
+              "nativeQueryRef": "SQL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Statistics"
+                }
+              },
+              "queryRef": "Results.Statistics",
+              "nativeQueryRef": "Statistics"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Total"
+                }
+              },
+              "queryRef": "Results.Total",
+              "nativeQueryRef": "Total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Grade"
+                }
+              },
+              "queryRef": "Results.Grade",
+              "nativeQueryRef": "Grade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Results"
+                    }
+                  },
+                  "Property": "Absent subject"
+                }
+              },
+              "queryRef": "Results.Absent subject",
+              "nativeQueryRef": "Absent subject"
+            }
+          ]
+        }
+      },
+      "isDrillDisabled": false
+    }
+  }
+}

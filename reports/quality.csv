@@ -1,0 +1,4 @@
+issue,rule_applied,rows_affected
+Subject spelling,Normalize spaces and case,1
+Exact duplicate,Keep one copy,1
+Absent,Keep AB and score zero,1

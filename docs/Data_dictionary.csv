@@ -1,0 +1,8 @@
+Table,Column,Type,Rule,Example
+attendance,student_id,text,Unique anonymous identifier,S001
+attendance,section,text,Class group,A
+attendance,held,integer,Positive session count,100
+attendance,attended,integer,Between zero and held,75
+marks,student_id,text,References attendance,S001
+marks,subject,text,Unique per student,Python
+marks,mark,text,Integer 0 to 100 or AB for absent,95
