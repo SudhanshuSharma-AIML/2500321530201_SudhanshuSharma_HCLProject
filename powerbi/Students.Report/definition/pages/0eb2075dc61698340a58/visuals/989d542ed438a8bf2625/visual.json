@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "989d542ed438a8bf2625",
   "position": {
-    "x": 15,
-    "y": 525,
-    "width": 1250,
-    "height": 180,
+    "x": 18,
+    "y": 535,
+    "width": 1244,
+    "height": 170,
     "z": 800,
     "tabOrder": 8
   },
@@ -103,6 +103,94 @@
         }
       },
       "isDrillDisabled": false
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "selector": {
+            "metadata": "Results.Section"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "146D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Results.Students"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Results.Pass rate"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "157D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Results.Mean attendance"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "219D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Results.Below target"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "174D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Results.Section toppers"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "330D"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

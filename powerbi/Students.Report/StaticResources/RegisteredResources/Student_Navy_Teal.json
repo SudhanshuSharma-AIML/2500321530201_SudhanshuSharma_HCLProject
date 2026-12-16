@@ -1,0 +1,17 @@
+{
+ "name":"Student dashboard | Navy and teal",
+ "dataColors":["#007D76","#19375C","#C96A21","#4968AF","#6B4692","#BA3A48","#438843","#467784"],
+ "background":"#FFFFFF","foreground":"#152F4B","tableAccent":"#007D76",
+ "good":"#007D67","neutral":"#BE6800","bad":"#B9273B",
+ "textClasses":{
+ "callout":{"fontFace":"Segoe UI Semibold","fontSize":29,"color":"#103456"},
+ "title":{"fontFace":"Segoe UI Semibold","fontSize":14,"color":"#103456"},
+ "header":{"fontFace":"Segoe UI Semibold","fontSize":12,"color":"#103456"},
+ "label":{"fontFace":"Segoe UI","fontSize":11,"color":"#273F54"}},
+ "visualStyles":{
+ "*":{"*":{"background":[{"show":true,"color":{"solid":{"color":"#FFFFFF"}},"transparency":0}],"border":[{"show":true,"color":{"solid":{"color":"#D4E2E8"}},"radius":9}]}},
+ "page":{"*":{"background":[{"color":{"solid":{"color":"#EFF5F7"}},"transparency":0}]}},
+ "tableEx":{"*":{"columnHeaders":[{"fontColor":{"solid":{"color":"#FFFFFF"}},"backColor":{"solid":{"color":"#133758"}},"fontSize":11}],"grid":[{"rowPadding":5}],"values":[{"fontSize":11,"backColorSecondary":{"solid":{"color":"#EFF7F6"}}}]}},
+ "card":{"*":{"labels":[{"color":{"solid":{"color":"#006E68"}},"fontSize":28}],"categoryLabels":[{"color":{"solid":{"color":"#19375C"}},"fontSize":12}]}}
+ }
+}

@@ -106,6 +106,16 @@
           {
             "name": "Section toppers",
             "expression": "CONCATENATEX(FILTER(Results, NOT ISBLANK(Results[Topper])), Results[Student], \", \", Results[Student], ASC)"
+          },
+          {
+            "name": "Grade highlight",
+            "expression": "IF(SELECTEDVALUE(Results[Grade]) = \"F\", \"#FBDDD9\", BLANK())",
+            "isHidden": true
+          },
+          {
+            "name": "Attendance highlight",
+            "expression": "IF(MIN(Results[Attendance]) < 0.75, \"#FFE9C4\", BLANK())",
+            "isHidden": true
           }
         ],
         "partitions": [
